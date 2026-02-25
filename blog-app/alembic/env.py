@@ -6,7 +6,7 @@ from sqlalchemy import pool
 from alembic import context
 
 from models import Base
-from config import SQLA_DB_URL
+from config.settings import settings
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -28,7 +28,7 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 config.set_main_option(
-    "sqlalchemy.url", SQLA_DB_URL.render_as_string(hide_password=False)
+    "sqlalchemy.url", settings.db.url.render_as_string(hide_password=False)
 )
 
 

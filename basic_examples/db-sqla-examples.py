@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import random
 import asyncio
 
-from models import async_session, Post, Tag, User
+from models import async_session, Post, Tag, User, Base, async_engine
 
 
 async def get_all_users(session: AsyncSession) -> list[User]:

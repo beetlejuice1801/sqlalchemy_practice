@@ -1,9 +1,14 @@
+import logging
+import aiohttp
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
 
 from models import User
 from schemas import UserCreate
+
+log = logging.getLogger(__name__)
 
 
 class Crud:
@@ -16,6 +21,10 @@ class Crud:
         return list(users.all())
 
     async def get_user(self, user_id: int) -> User | None:
+        async with aiohttp.ClientSession() as session:
+            async with session.post(f"http://localhost:5050/api/{user_id}") as response:
+                data = await response.json()
+        log.debug("data: %s ", data)
         return await self.session.get(User, user_id)
 
     async def create_user(self, user_create: UserCreate) -> User:

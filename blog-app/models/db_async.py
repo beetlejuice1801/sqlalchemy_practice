@@ -1,11 +1,11 @@
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
-import config
+from config.settings import settings
 
 async_engine = create_async_engine(
-    url=config.SQLA_DB_URL_ASYNC,
-    echo=config.SQLA_DB_ECHO,
-    pool_size=config.SQLA_POOL_SIZE,
-    max_overflow=config.SQLA_MAX_OVERFLOW,
+    url=settings.db.async_url,
+    echo=settings.db.sqla.echo,
+    pool_size=settings.db.sqla.pool_size,
+    max_overflow=settings.db.sqla.max_overflow,
 )
 
 async_session = async_sessionmaker(

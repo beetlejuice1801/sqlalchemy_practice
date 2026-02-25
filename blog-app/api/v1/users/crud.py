@@ -1,9 +1,13 @@
+import logging
+import requests
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-
 from models import User
 from schemas import UserCreate
+
+log = logging.getLogger(__name__)
 
 
 class Crud:
@@ -16,6 +20,12 @@ class Crud:
         return list(users)
 
     def get_user(self, user_id: int) -> User | None:
+        response = requests.post(
+            f"http://localhost:5050/api/{user_id}",
+            json={"user_id": user_id},
+        )
+        data = response.json()
+        log.debug("data: %s ", data)
         return self.session.get(User, user_id)
 
     def create_user(self, user_create: UserCreate) -> User:
